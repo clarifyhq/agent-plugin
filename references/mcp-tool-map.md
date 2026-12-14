@@ -68,4 +68,6 @@ rather than working around it.
 
 - **prepare-attachment-upload** → **create-attachment-from-upload**: the two-step file
   upload handshake. Never inline base64 blobs.
+- **prepare-email-image-upload** → **create-email-image-from-upload**: host an image and get
+  a public URL for an `<img src>` in an email or campaign body.
 - **submit-feedback**: report a problem with the tools.
