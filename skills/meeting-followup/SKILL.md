@@ -3,7 +3,7 @@ name: meeting-followup
 description: Turn what was said on a call into a shareable snippet, a follow-up email draft in your voice, and the CRM updates that keep the deal moving. Use on "write my follow-up", "post-call", "update the CRM from my meeting", "what are the next steps from that call".
 metadata:
   author: clarify
-  version: '1.0.0'
+  version: '1.1.0'
 ---
 
 # Meeting follow-up
@@ -33,7 +33,9 @@ right stage/fields.
 3. **Snippet the moments (if available).** For the highlights worth sharing, use
    **create-meeting-snippet** so the team can see the exact exchange. Skip this if the
    workspace doesn't expose snippets.
-4. **Draft the follow-up.** **create-email-draft**: a short recap in the sender's voice
+4. **Draft the follow-up.** First run the [opt-out check](../../references/opt-outs.md) on
+   each recipient, leave out anyone who has opted out, and tell the user who and why.
+   Then **create-email-draft**: a short recap in the sender's voice
    (match the sender, not Clarify's brand voice; keep it short and grounded in what was
    actually said): thank them, confirm what was agreed, restate next steps and owners, one
    clear ask. Leave it as a draft for the user to review. [writing-in-voice](../../references/writing-in-voice.md) covers

@@ -39,6 +39,8 @@ rather than working around it.
   turns it off and keeps recipients where they are, and publishing again resumes them.
 - **create-email-draft**: draft a single email (style-matched) for review before send.
 - **send-email**: send an email. Treat as a confirm-before-send action.
+- Before any of these reach a person, run the [opt-out check](opt-outs.md) and leave out
+  anyone who has unsubscribed. create-email-draft and send-email do not check opt-outs.
 
 ## Calendar & meetings
 
@@ -68,6 +70,6 @@ rather than working around it.
 
 - **prepare-attachment-upload** → **create-attachment-from-upload**: the two-step file
   upload handshake. Never inline base64 blobs.
-- **prepare-email-image-upload** → **create-email-image-from-upload**: host an image and get
-  a public URL for an `<img src>` in an email or campaign body.
+- **prepare-asset-upload** → **create-asset-from-upload**: host an image and get a public
+  URL for an `<img src>` in an email, campaign body, or artifact.
 - **submit-feedback**: report a problem with the tools.

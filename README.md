@@ -68,7 +68,7 @@ Run `clarify-setup` first. It learns how your workspace actually sells (stages, 
 
 More on the way: **crm-hygiene** (dedupe, merge, and fill the gaps) and **automate** (turn a recurring play into a Clarify agent or workflow).
 
-The [`references/`](references/) folder holds shared background the skills draw on: a tool map, how to profile a workspace, and Clarify's writing voice.
+The [`references/`](references/) folder holds shared background the skills draw on: a tool map, how to profile a workspace, Clarify's writing voice, and how to check for opt-outs before email.
 
 ## What agents can do
 
@@ -94,6 +94,32 @@ The hosted runtime is the source of truth for tool names and schemas. A workspac
 - The connector can send email on your behalf and only does so after you confirm the action.
 - Clarify hosts the server itself. This plugin doesn't wrap a local stdio server.
 - Revoke access at any time from your Clarify account settings.
+
+## Data sources, legal basis and opt-out
+
+### Where contact and company data comes from
+
+The plugin reads and writes the data in the signed-in user's Clarify workspace. That data comes from:
+
+- **The user's connected accounts.** Clarify syncs the email and calendar the user connects (Google or Microsoft, through Nylas) and adds the people and companies they email and meet. Recorded meetings add transcripts. A connected LinkedIn account adds LinkedIn messages and the people the user imports from Sales Navigator.
+- **Records the workspace adds.** Users create records by hand, import them from CSV, sync them from HubSpot or Salesforce, or add them through the API.
+- **Lead Finder.** `find-leads` searches a database of business contacts and companies that Clarify builds from a third-party data provider and hosts itself. `import-leads` copies only the results the user chooses into the workspace.
+- **Enrichment.** Clarify fills empty contact and company fields from the same Lead Finder database and from Apollo.io, and checks email addresses with NeverBounce. Both are Clarify sub-processors, listed in the DPA and at [trust.clarify.ai/subprocessors](https://trust.clarify.ai/subprocessors).
+
+### Legal basis
+
+For data in a customer's workspace, the customer is the controller and Clarify is its processor, under Clarify's [Data Processing Agreement](https://www.clarify.ai/legal/dpa) (section 2.1). The customer warrants that it has the right to share that data with Clarify, and that it has given the notices and obtained the consents the law requires (section 2.3).
+
+Clarify holds the business contact data in the Lead Finder database on the basis of its legitimate interests (GDPR Art. 6(1)(f)) in providing business contact information for B2B prospecting. Anyone can object or opt out through the [data subject request form](https://www.clarify.ai/legal/dsar) or legal@clarify.ai.
+
+### How a person can opt out
+
+- **Unsubscribe from campaign email.** Campaign emails can carry an unsubscribe link, and broadcast emails always do. Clicking it opts that address out across the sender's whole workspace: it ends their running campaigns there, and later campaign emails to that address don't send.
+- **The plugin honors it.** The `outreach` and `meeting-followup` skills check every recipient for that opt-out before they draft, leave out anyone who opted out, and tell the user who was left out.
+- **Ask the company that contacted you.** It controls your data in its workspace.
+- **Ask Clarify.** Use the [data subject request form](https://www.clarify.ai/legal/dsar) to access, correct, delete, or restrict your data, or to opt out of its sale or sharing, or email legal@clarify.ai. Use the same routes for data Clarify holds itself, such as the Lead Finder database. Clarify forwards requests about data in a customer's workspace to that customer, as the DPA requires.
+
+The [Clarify privacy policy](https://www.clarify.ai/privacy) covers the rest.
 
 ## Building for OpenAI ChatGPT submission
 

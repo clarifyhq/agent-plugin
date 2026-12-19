@@ -3,7 +3,7 @@ name: clarify-setup
 description: Learn how a Clarify workspace actually sells (pipeline stages, ICP, custom objects, and fields) and cache it so other skills fit this setup. Run this first. Use when connecting to a new workspace, or on "set up Clarify", "learn my CRM", "how is my pipeline configured".
 metadata:
   author: clarify
-  version: '1.0.0'
+  version: '1.1.0'
 ---
 
 # Clarify setup
@@ -20,12 +20,17 @@ once at the start of a session; keep what you learn for the rest of it.
 
 ## Steps
 
-1. **get-current-user**: confirm the signed-in user and workspace.
-2. **get-schema** for `person`, `company`, `deal`, and any custom objects. Capture deal
+1. **clarify-welcome**: if this tool is available, call it only when the user just connected
+   Clarify or asks what Clarify can do or how to get started. In hosts that render MCP Apps, it
+   shows a welcome card with their workspace, setup steps, and starter prompts. When the user
+   came with a task, skip it: they already know Clarify, and the card would greet them again
+   in every conversation. Then continue below.
+2. **get-current-user**: confirm the signed-in user and workspace.
+3. **get-schema** for `person`, `company`, `deal`, and any custom objects. Capture deal
    stages (in order), the amount / close-date / owner fields, the fields that define ICP,
    and any custom fields that matter.
-3. **get-lists**: see the saved views the team actually uses; these reveal real segments.
-4. **query-analytics** / **query-data**: spot-check with live data ("deals by stage",
+4. **get-lists**: see the saved views the team actually uses; these reveal real segments.
+5. **query-analytics** / **query-data**: spot-check with live data ("deals by stage",
    "companies by industry") so you record the values that are _in use_, not just defined.
 
 ## Output

@@ -63,23 +63,23 @@ The API follows [JSON:API](https://jsonapi.org/).
 
 ## Endpoints
 
-| Method                | Path                                                   | Description                                                                                     |
-| --------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| GET                   | `/schemas`                                             | List all entity schemas (`core/*`, `entities/*`: company, deal, meeting, person, task, user, …) |
-| PATCH                 | `/schemas`                                             | Update schema properties                                                                        |
-| POST                  | `/schemas/{entity}/properties`                         | Add schema properties                                                                           |
-| POST / DELETE         | `/schemas/{entity}/relationships[/{field}]`            | Create / delete schema relationships                                                            |
-| GET                   | `/objects/{object}/resources`                          | List records (paginated, filterable, `include`)                                                 |
-| GET                   | `/objects/{object}/resources/{id}`                     | Get one resource                                                                                |
-| GET / PATCH / DELETE  | `/objects/{object}/records/{id}`                       | Get / update / delete a record                                                                  |
-| POST                  | `/objects/{object}/records`                            | Create a record                                                                                 |
-| POST                  | `/objects/{object}/records/bulk`                       | Create many records (upsert)                                                                    |
-| GET / PATCH / DELETE  | `/objects/{object}/records/{id}/relationships/{field}` | List / set / unset relationships                                                                |
-| GET                   | `/objects/{object}/records/{id}/activities`            | List a record's activities                                                                      |
-| POST / PATCH / DELETE | `/comments[/{id}]`                                     | Create / update / delete a comment                                                              |
-| POST                  | `/objects/{object}/lists/{list}/rows/csv`              | Export list rows as CSV                                                                         |
-| POST                  | `/meetings/{meetingId}/recordings/{id}/artifacts`      | Get recording video + transcript URLs                                                           |
-| POST                  | `/meetings/{meetingId}/transcript`                     | Upload a meeting transcript                                                                     |
+| Method                      | Path                                                   | Description                                                                                     |
+| --------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| GET                         | `/schemas`                                             | List all entity schemas (`core/*`, `entities/*`: company, deal, meeting, person, task, user, …) |
+| PATCH                       | `/schemas`                                             | Update schema properties                                                                        |
+| POST                        | `/schemas/{entity}/properties`                         | Add schema properties                                                                           |
+| POST / DELETE               | `/schemas/{entity}/relationships[/{field}]`            | Create / delete schema relationships                                                            |
+| GET                         | `/objects/{object}/resources`                          | List records (paginated, filterable, `include`)                                                 |
+| GET                         | `/objects/{object}/resources/{id}`                     | Get one resource                                                                                |
+| GET / PATCH / DELETE        | `/objects/{object}/records/{id}`                       | Get / update / delete a record                                                                  |
+| POST                        | `/objects/{object}/records`                            | Create a record                                                                                 |
+| POST                        | `/objects/{object}/records/bulk`                       | Create many records (upsert)                                                                    |
+| GET / POST / PATCH / DELETE | `/objects/{object}/records/{id}/relationships/{field}` | List / link / set / unset relationships                                                         |
+| GET                         | `/objects/{object}/records/{id}/activities`            | List a record's activities                                                                      |
+| POST / PATCH / DELETE       | `/comments[/{id}]`                                     | Create / update / delete a comment                                                              |
+| POST                        | `/objects/{object}/lists/{list}/rows/csv`              | Export list rows as CSV                                                                         |
+| POST                        | `/meetings/{meetingId}/recordings/{id}/artifacts`      | Get recording video + transcript URLs                                                           |
+| POST                        | `/meetings/{meetingId}/transcript`                     | Upload a meeting transcript                                                                     |
 
 **Upsert keys** (for `records/bulk`): person → any `email_addresses`; company → any
 `domains`; deal → `name`. Meetings/recordings/users have none. There is no bulk delete today.
@@ -109,7 +109,8 @@ curl -s -g -X PATCH 'https://api.clarify.ai/v1/workspaces/<slug>/objects/deal/re
 > own stage values; read them from `/schemas` and use the exact strings defined there.
 
 **Set a relationship:** `PATCH …/records/{id}/relationships/{field}` with
-`{"data":[{"id":"<related-id>","type":"<object>"}]}` (use `DELETE` to unset).
+`{"data":[{"id":"<related-id>","type":"<object>"}]}` (use `POST` with the same
+body to add without removing the others, `DELETE` to unset).
 
 ## Handling results
 

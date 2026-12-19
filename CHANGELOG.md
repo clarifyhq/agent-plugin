@@ -5,6 +5,28 @@ All notable changes to the Clarify plugin will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [2.2.0] - 2026-12-18
+
+### Added
+
+- README section "Data sources, legal basis and opt-out": where workspace contact and company data comes from, Clarify's controller and processor roles under the DPA, and how a person can opt out.
+- `references/opt-outs.md`: how to check a recipient for an email opt-out (`unsubscribed_at` in the person's `channel_metadata`) with `query-data`, and what to do when the check can't run.
+- `outreach` checks every recipient for an opt-out before it drafts, and again on the draft campaign's recipients, leaves out anyone who opted out, and tells the user who and why.
+- `meeting-followup` runs the same check before it drafts the follow-up email.
+- `clarify-setup` opens the Clarify welcome card (`clarify-welcome`) right after the user connects Clarify, or when they ask what Clarify can do or how to get started. A conversation that opens with a task skips the card.
+- Tool map: `publish-campaign` turns a campaign on, and `update-campaign` with `enabled: false` pauses it (#17846).
+- Tool map: `prepare-email-image-upload` and `create-email-image-from-upload` host an image for an email or campaign body (#20983).
+- `clarify-api`: lists `POST /objects/{object}/records/{id}/relationships/{field}` to link related records (#21535).
+
+### Changed
+
+- Icon (`assets/logo.png`) is now 512 × 512, up from 192 × 192.
+- `add-comment` is now `create-or-update-comment`, which also edits a comment, with `delete-comment` to remove one, in the tool map, `meeting-followup`, and the OpenAI review test case (#17645, #17647).
+- Tool map wording for updating a comment, reworded for the Claude directory review (#20816).
+- Version bumped to 2.2.0 across all plugin manifests (root, Claude, Cursor).
+
 ## [2.1.0] - 2026-10-30
 
 ### Added
