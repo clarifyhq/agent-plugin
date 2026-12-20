@@ -3,7 +3,7 @@ name: clarify-api
 description: Call Clarify's public REST API directly (authentication, JSON:API structure, pagination, filtering, and CRUD on records) for when you need to go beyond the agent tools. Use on "call the Clarify API", "fetch records via API", "create a record with the API", or any direct REST interaction.
 metadata:
   author: clarify
-  version: '1.1.1'
+  version: '1.1.2'
 ---
 
 # Clarify API
@@ -32,9 +32,9 @@ Create a key in **Settings → API Keys**. Keys have admin-level access to the w
 (read/write/delete records; redacted email metadata only; same meeting-data visibility as
 other users). Send it as an `api-key` scheme, and never log or echo it:
 
-```bash
-curl -s -H "Authorization: api-key <key>" \
-  https://api.clarify.ai/v1/workspaces/<slug>/schemas
+```http
+GET https://api.clarify.ai/v1/workspaces/<slug>/schemas
+Authorization: api-key <key>
 ```
 
 ### OAuth 2.0 (for partner apps)
@@ -58,8 +58,8 @@ The API follows [JSON:API](https://jsonapi.org/).
   Conditions are AND-ed (no OR). Operators depend on field type (text: `Contains`,
   `Starts with`, …; number/date: `Greater than`, `Is before`, …; select: `One of`; etc.).
 
-> **curl tip:** query keys contain `[` and `]`, which curl treats as globs. Pass `-g`
-> (`--globoff`) and quote the URL so it's sent literally.
+> Query keys contain `[` and `]`. Make sure your HTTP client sends them literally (some
+> command-line clients treat brackets as globs unless told not to).
 
 ## Endpoints
 
@@ -88,20 +88,24 @@ The API follows [JSON:API](https://jsonapi.org/).
 
 **Create / update** use the JSON:API envelope:
 
-```bash
-curl -s -X POST 'https://api.clarify.ai/v1/workspaces/<slug>/objects/person/records' \
-  -H "Authorization: api-key <key>" -H "Content-Type: application/json" \
-  -d '{"data":{"type":"person","attributes":{"name":{"first_name":"Jane","last_name":"Doe"},"email_addresses":{"items":["jane@acme.com"]}}}}'
+```http
+POST https://api.clarify.ai/v1/workspaces/<slug>/objects/person/records
+Authorization: api-key <key>
+Content-Type: application/json
+
+{"data":{"type":"person","attributes":{"name":{"first_name":"Jane","last_name":"Doe"},"email_addresses":{"items":["jane@acme.com"]}}}}
 ```
 
 > Some fields are structured objects, not plain scalars: `person.name` is
 > `{ first_name, last_name, ... }` and `email_addresses` is a collection, `{ items: [...] }`.
 > Check `/schemas` (or `GET /schemas` above) for the exact shape of any field before writing.
 
-```bash
-curl -s -g -X PATCH 'https://api.clarify.ai/v1/workspaces/<slug>/objects/deal/records/<id>' \
-  -H "Authorization: api-key <key>" -H "Content-Type: application/json" \
-  -d '{"data":{"id":"<id>","type":"deal","attributes":{"stage":"Won"}}}'
+```http
+PATCH https://api.clarify.ai/v1/workspaces/<slug>/objects/deal/records/<id>
+Authorization: api-key <key>
+Content-Type: application/json
+
+{"data":{"id":"<id>","type":"deal","attributes":{"stage":"Won"}}}
 ```
 
 > `stage` is a restricted enum. The default deal stages are `Lead`, `In progress`, `Won`,

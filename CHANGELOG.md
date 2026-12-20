@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-12-20
+
+### Removed
+
+- `.mcp.json`. Claude reads the MCP server from `.claude-plugin/plugin.json`, which already declares it.
+
+### Changed
+
+- `clarify-api` (1.1.2): request examples are plain HTTP requests instead of command-line calls.
+
 ## [2.2.1] - 2026-12-19
 
 ### Added
