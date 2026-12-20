@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-20
+
+### Changed
+
+- The Claude manifest uses the same icon as 2.2.0 again, and the extra icon copy is gone, so the plugin's images match the listed version.
+
 ## [2.2.2] - 2026-12-20
 
 ### Removed
