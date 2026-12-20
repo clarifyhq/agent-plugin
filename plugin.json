@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "app-69a558e4555c81919e5072d2be32ba34",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Full-stack CRM for GTM teams. Search and update records, send emails, launch campaigns, and find new leads in Clarify, plus skills for the plays your team runs every day.",
   "author": {
     "name": "Clarify",
@@ -103,7 +103,7 @@
       },
       "publication": {
         "countries": ["US"],
-        "release_notes": "Adds 9 bundled skills (setup, daily brief, meeting prep, meeting follow-up, pipeline review, research, prospect, outreach, and API) to the existing Clarify MCP app."
+        "release_notes": "Maintenance release. Adds a Claude Code MCP config file and moves the Claude icon, and simplifies the API skill's curl examples. Tools and skill behavior are unchanged."
       }
     }
   }

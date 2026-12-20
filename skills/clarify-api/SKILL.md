@@ -3,7 +3,7 @@ name: clarify-api
 description: Call Clarify's public REST API directly (authentication, JSON:API structure, pagination, filtering, and CRUD on records) for when you need to go beyond the agent tools. Use on "call the Clarify API", "fetch records via API", "create a record with the API", or any direct REST interaction.
 metadata:
   author: clarify
-  version: '1.1.0'
+  version: '1.1.1'
 ---
 
 # Clarify API
@@ -34,7 +34,7 @@ other users). Send it as an `api-key` scheme, and never log or echo it:
 
 ```bash
 curl -s -H "Authorization: api-key <key>" \
-  https://api.clarify.ai/v1/workspaces/<slug>/schemas | jq .
+  https://api.clarify.ai/v1/workspaces/<slug>/schemas
 ```
 
 ### OAuth 2.0 (for partner apps)
@@ -91,7 +91,7 @@ The API follows [JSON:API](https://jsonapi.org/).
 ```bash
 curl -s -X POST 'https://api.clarify.ai/v1/workspaces/<slug>/objects/person/records' \
   -H "Authorization: api-key <key>" -H "Content-Type: application/json" \
-  -d '{"data":{"type":"person","attributes":{"name":{"first_name":"Jane","last_name":"Doe"},"email_addresses":{"items":["jane@acme.com"]}}}}' | jq .
+  -d '{"data":{"type":"person","attributes":{"name":{"first_name":"Jane","last_name":"Doe"},"email_addresses":{"items":["jane@acme.com"]}}}}'
 ```
 
 > Some fields are structured objects, not plain scalars: `person.name` is
@@ -101,7 +101,7 @@ curl -s -X POST 'https://api.clarify.ai/v1/workspaces/<slug>/objects/person/reco
 ```bash
 curl -s -g -X PATCH 'https://api.clarify.ai/v1/workspaces/<slug>/objects/deal/records/<id>' \
   -H "Authorization: api-key <key>" -H "Content-Type: application/json" \
-  -d '{"data":{"id":"<id>","type":"deal","attributes":{"stage":"Won"}}}' | jq .
+  -d '{"data":{"id":"<id>","type":"deal","attributes":{"stage":"Won"}}}'
 ```
 
 > `stage` is a restricted enum. The default deal stages are `Lead`, `In progress`, `Won`,

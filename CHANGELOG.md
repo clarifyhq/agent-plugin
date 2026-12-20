@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-19
+
+### Added
+
+- `.mcp.json` with the Clarify MCP server, so Claude Code finds it at its default location. `mcp.json` stays for Agent Plugins clients.
+
+### Changed
+
+- The Claude manifest points at an icon in `.claude-plugin/`, where the Claude directory looks for it. The other manifests keep their icon.
+- `clarify-api` (1.1.1): the curl examples no longer pipe their output into another command.
+- The 2.2.0 entry below no longer names the icon's file.
+- Version bumped to 2.2.1 across all plugin manifests (root, Claude, Cursor).
+
 ## [2.2.0] - 2026-12-18
 
 ### Added
@@ -22,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Icon (`assets/logo.png`) is now 512 × 512, up from 192 × 192.
+- The plugin icon is now 512 × 512, up from 192 × 192.
 - `add-comment` is now `create-or-update-comment`, which also edits a comment, with `delete-comment` to remove one, in the tool map, `meeting-followup`, and the OpenAI review test case (#17645, #17647).
 - Tool map wording for updating a comment, reworded for the Claude directory review (#20816).
 - Version bumped to 2.2.0 across all plugin manifests (root, Claude, Cursor).
