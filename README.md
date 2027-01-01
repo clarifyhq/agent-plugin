@@ -44,6 +44,23 @@ This registers the CRM tools but **not** the skill playbooks. Install the plugin
 to get those. In Claude Code you can also add the connector with
 `claude mcp add --transport http clarify https://api.clarify.ai/mcp`.
 
+### Agent Foundation (a13n)
+
+Clarify is listed as a built-in remote MCP preset in [Agent Foundation (`a13n`)](https://a13n.dev/integrations/#clarify) (connector only, without the bundled skill playbooks). In **Harness UI**, save the following YAML configuration and complete Clarify OAuth sign-in:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-clarify
+name: Clarify
+transport:
+  url: https://api.clarify.ai/mcp
+  oauth:
+    registration: dcr
+```
+
+In **Service Console**, add `https://api.clarify.ai/mcp` as a remote HTTP MCP server with OAuth.
+
 ## Before you connect
 
 You need a Clarify account with access to a workspace. Tools run as the signed-in user and can't exceed that user's permissions.
